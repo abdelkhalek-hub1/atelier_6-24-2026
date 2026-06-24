@@ -1,0 +1,61 @@
+{
+  "_comment": "Configuration de l'agent BPMN Process Analyser & Optimizer v1.0.0",
+  "version": "1.0.0",
+  "created_at": "2026-06-24",
+  "langflow_version": "1.7.0",
+  "flow_id": "0c6bdf59-f933-4464-a554-f9c84deb6678",
+
+  "models": {
+    "extraction_model": {
+      "provider": "Groq",
+      "name": "llama-3.1-8b-instant",
+      "temperature": 0.1,
+      "global_imports": ["json", "pandas", "math"],
+      "role": "Extraction des étapes BPMN depuis le document source"
+    },
+    "analysis_model": {
+      "provider": "Groq",
+      "name": "llama-3.3-70b-versatile",
+      "temperature": 0.1,
+      "role": "Analyse BPM et génération des recommandations"
+    },
+    "agent_model": {
+      "provider": "Google Generative AI",
+      "name": "gemini-flash-latest",
+      "temperature": 0.1,
+      "max_iterations": 15,
+      "timeout_seconds": 700,
+      "seed": 1,
+      "add_current_date_tool": true,
+      "handle_parsing_errors": true,
+      "verbose": true,
+      "role": "Agent orchestrateur pour la livraison du rapport"
+    }
+  },
+
+  "pipeline": {
+    "parser_mode": "Parser",
+    "parser_pattern": "{result}",
+    "parser_separator": "\n",
+    "type_converter_output": "Message",
+    "mermaid_ink_base_url": "https://mermaid.ink/img/"
+  },
+
+  "output": {
+    "save_to_file": true,
+    "file_storage": "local",
+    "report_language": "fr"
+  },
+
+  "tools": {
+    "gmail_enabled": true,
+    "google_docs_enabled": true,
+    "composio_required": true
+  },
+
+  "limits": {
+    "max_bpmn_steps": 15,
+    "max_recommendations": 5,
+    "chat_history_messages": 100
+  }
+}

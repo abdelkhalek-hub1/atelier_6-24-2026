@@ -1,0 +1,44 @@
+# Fichiers ignorés par Git
+
+# Clés API et secrets — NE JAMAIS COMMITER
+.env
+*.env
+.env.*
+secrets.json
+api_keys.json
+
+# Fichiers temporaires Langflow
+/tmp/
+*.mmd
+
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Environnements virtuels
+venv/
+env/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+langflow.log
+
+# Fichiers de sortie générés (ne pas versionner)
+output_*.txt
+rapport_*.txt
+diagram_output_*.mmd
