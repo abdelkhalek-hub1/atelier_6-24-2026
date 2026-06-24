@@ -48,7 +48,7 @@ langflow run
 | Fichier | Description |
 |---------|-------------|
 | `mermaid (4).json` | Flow Langflow complet (source de vérité) |
-| `agent_card.json` | Agent Card (spécification A2A) |
+| `agent_card.md` | Fiche d'Identité Technique de l'Agent |
 | `config.json` | Configuration des modèles et paramètres |
 | `RUNBOOK.md` | Procédures opérationnelles, kill-switch, rollback |
 | `prompts/` | Prompts versionnés séparément |
